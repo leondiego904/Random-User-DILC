@@ -1,6 +1,6 @@
-import os
 from flask import Flask, render_template, redirect, url_for
 import requests
+import os
 
 app = Flask(__name__)
 
@@ -28,17 +28,18 @@ def generar():
 
     persona = {
         "imagen": resultado["picture"]["large"],
-        "genero":resultado if ["gender"] == "male" else "Masculino" if resultado["gender"] == "male" else "Femenino",
+        "genero": "Masculino" if resultado["gender"] == "male" else "Femenino",
+        "pais": resultado["location"]["country"],
         "correo": resultado["email"],
-        "nombre": f"{resultado['name']['title']} {resultado['name']['first']} {resultado['name']['last']}",
         "telefono": resultado["phone"],
-        "direccion": resultado["location"]["city"] + "," + resultado["location"]["country"],
+        "direccion":resultado["location"]["city"] + ", " + resultado["location"]["country"],
         "edad": resultado["dob"]["age"],
+        "nombre": f"{resultado['name']['title']} {resultado['name']['first']} {resultado['name']['last']}",
     }
 
     return render_template("persona.html", persona=persona)
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5050))
-    app.run(host="0.0.0.0", port=port)
+    port = int(os.environ.get("PORT",5050))
+    app.run(host="0.0.0.0", port = port)
